@@ -18,6 +18,9 @@ function main(): void {
   if (text.includes("\n")) {
     throw new Error("entry text must be one line");
   }
+  if (!/^[\x20-\x7e]+$/.test(text)) {
+    throw new Error("entry text must be printable ASCII");
+  }
   try {
     mkdirSync(dirname(OUT), { recursive: true });
   } catch {
